@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rastos i ekos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top">
+    <header class="label">
+      <span class="label__title">rastos i ekos</span>
+<span class="label__caption" id="caption" aria-live="polite">Scroll to weave, pull on loose threads to explore more</span>    </header>
+    <div class="top__controls">
+      <button class="whole-btn" id="whole-btn" aria-pressed="false">zoom out</button>
+      <button class="whole-btn" id="index-btn" aria-haspopup="dialog" aria-controls="index">collections</button>
+    </div>
+  </div>
+
+
+  <div class="index" id="index" role="dialog" aria-modal="true" aria-labelledby="index-title" hidden>
+    <div class="index__panel">
+      <button class="index__close" id="index-close" aria-label="zoom in">×</button>
+      <h2 class="index__title" id="index-title">Collections</h2>
+      <h3 class="index__heading">strings</h3>
+      <ol class="index__list" id="index-items"></ol>
+      <h3 class="index__heading">resources</h3>
+      <ul class="index__list index__list--pages" id="index-pages"></ul>
+    </div>
+  </div>
+
+  <div class="loom">
+    <div class="fringe fringe--top" id="fringe-top" aria-hidden="true"></div>
+    <main class="rug" id="rug" aria-label="Woven rug with archival photographs beneath the weave">
+      <div class="rug__photos" id="photos"></div>
+      <div class="rug__warp" aria-hidden="true"></div>
+      <div class="rug__weave" id="weave"></div>
+    </main>
+    <div class="fringe fringe--bottom" id="fringe-bottom" aria-hidden="true"></div>
+  </div>
+
+  <div class="viewer" id="viewer" hidden>
+    <button class="viewer__close" id="viewer-close" aria-label="Close">×</button>
+    <figure class="viewer__figure">
+      <img id="viewer-img" alt="">
+      <figcaption id="viewer-cap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
