@@ -13,7 +13,7 @@
 <span class="label__caption" id="caption" aria-live="polite">Scroll to weave, pull on loose threads to explore more</span>    </header>
     <div class="top__controls">
       <button class="whole-btn" id="whole-btn" aria-pressed="false">zoom out</button>
-      <button class="whole-btn" id="index-btn" aria-haspopup="dialog" aria-controls="index">collections</button>
+      <button class="whole-btn" id="index-btn" aria-haspopup="dialog" aria-controls="index">List View</button>
     </div>
   </div>
 
@@ -21,11 +21,12 @@
   <div class="index" id="index" role="dialog" aria-modal="true" aria-labelledby="index-title" hidden>
     <div class="index__panel">
       <button class="index__close" id="index-close" aria-label="zoom in">×</button>
-      <h2 class="index__title" id="index-title">Collections</h2>
-      <h3 class="index__heading">strings</h3>
-      <ol class="index__list" id="index-items"></ol>
-      <h3 class="index__heading">resources</h3>
+      <h2 class="index__title" id="index-title">List View</h2>
+      
+      <h3 class="index__heading">Threads </h3>
       <ul class="index__list index__list--pages" id="index-pages"></ul>
+       <h3 class="index__heading">Media Collections</h3>
+      <ul class="index__list index__list--pages" id="index-groups"></ul>
     </div>
   </div>
 

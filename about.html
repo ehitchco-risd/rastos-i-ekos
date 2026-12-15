@@ -7,12 +7,135 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="entry-body">
-  <!-- The row of the rug that was pulled to open this entry (row 44) -->
-  <div class="entry-string" data-row="44" aria-hidden="true"></div>
+  <!-- The row of the rug that was pulled to open this entry (row 8) -->
+  <div class="entry-string" data-row="8" aria-hidden="true"></div>
 
-  <main class="entry" aria-label="About">
+  <main class="entry" aria-label="Photographs">
     <article class="entry__panel">
-      <!-- Journal entry: add text and images here -->
+      <style>
+  /* Two texts side by side on one 12-column row; where their columns cross, they overlap */
+  .duet {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: start;
+  }
+  .duet__a,
+  .duet__b {
+    grid-row: 1;                 /* both on the same row, so they can sit on top of each other */
+    margin: 0;
+    color: #fffffe;
+  }
+  .duet__a {
+    grid-column: 1 / 8;          /* columns 1–7 */
+    margin-top: 3rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14pt;
+    line-height: 1.35;
+  }
+  .duet__b {
+    grid-column: 1 / 6;         /* columns 6–12, so it overlaps the first text on columns 6–7 */
+    margin-top: 0rem;            /* moves it down */
+    font-family:'AlteHaasBold';
+    font-size: 15pt;
+    line-height: 20pt;
+    color: #fba0d1;
+    position: relative;
+    z-index: 1;                  /* this one sits on top where they cross */
+  }
+  /* Pictures in the same grid as the text */
+  .duet__img {
+    grid-row: 1;          /* same row as the text, so they can overlap */
+    width: 100%;          /* fills the columns it spans */
+    height: auto;
+    display: block;
+  }
+  /* Stacking order: higher numbers sit on top */
+  .duet__a  { z-index: 2; }
+  .duet__b  { z-index: 4; }
+  .under    { z-index: 1; }  /* a picture under both texts */
+  .between  { z-index: 3; }  /* a picture over the first text, under the second */
+  .over     { z-index: 5; }  /* a picture over everything */
+</style>
+    <article class="entry__panel">
+      
+     <h1 class="entry__title">About the Project: Rastos i Ekos</h1>
+    
+     <div class="duet">
+    <p class="duet__a" style="grid-column: 1/8;" style="margin-top: 3;">
+This project started with a question: What remains of a culture when its language is disappearing?
+      <br></br>
+This is an exigent question as 45% of living languages are currently endangered with estimations that at least half 
+of all languages could disappear by the end of the century.
+This is a very real possibility for Sephardic Jews as Ladino (Judeo-Spanish) declines in use. Sephardic Jews are a diasporic 
+group originating from the Iberian Peninsula: Spain and Portugal. They were expelled from Spain during the 1492 Spanish 
+Inquisition, and settled across North Africa and the Ottoman Empire. My family settled in Canakkale, a seaport in northwest 
+Turkey on the shore of the Dardanelles Strait.
+<br></br>
+Ladino is a language spoken by many Sephardic Jews, and is a combination of Spanish (descended from 15th-century Old Castilian), mixed with some Hebrew, Turkish, Greek, Arabic,
+ and other various “loan-words.” When spoken, it sounds like Spanish and when written it looks like Hebrew. Due to centuries of oppression, genocide, the Holocaust,
+  migration, and intermarriage, Ladino is now a severely endangered language with less than 30,000 remaining speakers in the world.
+
+<br></br>
+ My grandfather, Bension Varon, was one of those speakers, and the last in our immediate family to be fluent in the language.
+I don’t have any memory of hearing my grandfather speak Ladino. This is because, simply, he didn’t.
+There was no one to speak it with. He married a German woman and raised two kids in Northern Virginia, speaking only English and Frenchto them. 
+Moving to the US when he was 26, he left behind a lot of his Sephardic daily life. In many ways, he was trying to do what many immigrants 
+do and assimilate to his new life. But despite his attempts at assimilating publicly, his Sephardic life proudly continued in many ways, and 
+he certainly didn’t try to hide it.
+<br></br>
+My grandfather's house was a treasure land of Ottoman artifacts, Turkish food and folk art, Spanish music,
+ and Sephardic design— this included antique maps of and books about “Constantinople,” Turkish rugs passed down over generations, 
+ Ottoman urns in silver and gold, a pewter scroll containing the Book of Esther handwritten by my great great grandfather on goatskin 
+ with quill and ink, and decorative ceramic tiles with distinctive motifs. 
+ <br></br>
+ I remember staring at the shelves of his living room, imagining where everything came from and how it was made. 
+ And my grandfather would tell me! He shared stories about everything, sometimes fantastical and humorous, and other times sentimental and poignant.
+
+
+<br></br>
+My grandfather was many things, but shy was not one of them. He would talk to anyone, anywhere, in any language (he spoke 8 fluently) 
+and craved interpersonal connection. In his retirement, he created a vast and thorough archive of his life, documenting both large events in 
+memoirs and the smallest minutia of private collections. He did this not only for self justification or vanity, though he has joked it was 
+in part spurred by that, but for his children and grandchildren “not to enable them to know me better, but to help them to know themselves better.” 
+My grandfather’s creation of these materials was his effort - in the most practical and meaningful way he could - to pass his culture down to me and my generation of Varons.
+<br></br>
+While he couldn’t converse with us in his native language, Ladino, his personal archive was, of course, another invitation for conversation.
+Using his own words and collections to fuel my design experiments has been the most meaningful artistic collaboration one could hope for.
+<br></br>
+This archive is not meant to speak for all Sephardic families or to tell their stories. It is an endless work in progress, not a finished narrative, 
+but a continuous collage. It is personal to my family, the Varons of Canakkale. By sharing intimate stories and photographs, I hope to spur conversation and create connections 
+with other members of the diaspora who are looking for community. Specifically, I hope to inspire younger generations of the Sephardim to document, collect, and share 
+their family stories, to weave their own rugs, and to be proud of what remains of our culture.
+</p>
+    <p class="duet__b" style="grid-column: 9/13;" style="margin-top: 0;">
+   
+      <br></br>
+   <br></br>
+    <br></br>
+     <br></br>
+      <br></br>
+       <br></br>
+      <br></br>
+     <br></br>
+      <br></br>
+       <br></br>
+    <br></br>
+     <br></br>
+      <br></br>
+       
+     
+
+
+      This site was created by Emma Hitchcock. 
+<br></br>
+Emma is a GD MFA student at the Rhode Island School of Design. They are from Charlottesville, Virginia and graduated from the University of Virginia with degrees in Painting and Anthropology in 2022. Emma’s work is multidisciplinary, exploring queer theory, alternative ways of making, and the archive through graphic design, printmaking, web design, and book making. They hope to continue exploring their Sephardic heritage in future projects.
+<br></br>
+Contact: ehitchco@risd.edu <br></br>
+      Personal website: https://emhitch.cargo.site/ 
+    </p>
+    <img class="duet__img" style="grid-column: 9/13; margin-top: 0rem;" src="images/emmagrad.jpg" alt="Emma Hitchcock and Bension Varon">
+
+</div>
     </article>
   </main>
 

@@ -423,9 +423,9 @@ body.is-whole .loom {
 }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 .entry__panel {
-  max-width: 100rem;
+  max-width: 130rem;
   min-height: 75vh;
-  margin: 0;
+  margin: 0 auto;
   background: var(--dark);
   padding: clamp(1.5rem, 4vw, 3.5rem);
 }
@@ -503,3 +503,49 @@ body.is-whole .loom {
 }
 @media (max-width: 800px) {
   .top .label__caption { height: 5.2em; -webkit-line-clamp: 4; line-clamp: 4; } /* 4 lines on narrow screens */}
+
+  /* ---------- Index: dropdown under each page ---------- */
+.index__page summary { list-style: none; }               /* hide the default triangle */
+.index__page summary::-webkit-details-marker { display: none; }
+.index__list--pages .index__page[open] > summary { background: rgba(255,255,254,0.08); }
+.index__drop {
+  padding: 0.25rem 0 0.9rem 4.5rem;                       /* lines up under the page name */
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.index__media { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+.index__media li { padding: 0.2rem 0; border: 0; }
+.index__media li::before { content: "— "; color: #f18360; }
+.index__empty { opacity: 0.6; }
+.index__empty::before { content: "" !important; }
+.index__go { color: #f18360; text-decoration: none; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.index__go:hover, .index__go:focus-visible { text-decoration: underline; outline: none; }
+.index__link { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.index__link:hover, .index__link:focus-visible { color: #f18360; outline: none; }
+
+/* ---------- Headings inside entries ---------- */
+.entry__panel h1 {
+  font-family: 'AlteHaasBold';
+  font-size: 30pt;
+  line-height: .7;
+  color: #fffffe;
+  margin-bottom: 1.5rem;
+}
+
+.entry__panel h2 {
+  font-family: 'AlteHaas';
+  font-weight: normal;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  color: #f18360;
+  margin: 2rem 0 0.75rem;
+
+  .entry__panel h3 {
+  font-family: 'AlteHaas';
+  font-weight: normal;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  color: #f18360;
+  margin: 2rem 0 0.75rem;
+}
+}

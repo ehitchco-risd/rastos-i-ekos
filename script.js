@@ -71,25 +71,57 @@ const RUG = [
 // Each image is cut into a grid of squares (cols × rows). A selection of those
 // squares is scattered across the rug, each one filling a single missing knot.
 const PHOTOS = [
-  { src: "images/bar-mitzvah.jpg",      title: "Bension Varon Bar Mitzvah",                    cols: 10, rows: 12 },
-  { src: "images/istanbul-map.jpg",     title: "Istanbul Suburbs, map",          cols: 12, rows: 10 },
-  { src: "images/bike.jpg",             title: "Bension Varon on bike",                           cols: 9,  rows: 14 },
-  { src: "images/lil-regine.jpg",       title: "Regine and Hasday",                     cols: 9,  rows: 12 },
-  { src: "images/pont-de-stamboul.jpg", title: "Le Pont de Stamboul, postcard",  cols: 14, rows: 9  },
-  { src: "images/varones-text.jpg",     title: "Los Varones de Çanakkale, text", cols: 9,  rows: 11 },
-  { src: "images/varon-ve-sadaka.jpg",  title: "Varon ve Sadaka, shop card",     cols: 13, rows: 9  },
+  { src: "images/bar-mitzvah.jpg",      title: "Bension Varon Bar Mitzvah, 1945 - Varon Family Photo Collection",                    cols: 10, rows: 12 },
+  { src: "images/istanbul-map.jpg",     title: "Istanbul Suburbs, map - Varon Family Photo Collection",          cols: 12, rows: 10 },
+  { src: "images/bike.jpg",             title: "Bension Varon on bike, date unknown - Varon Family Photo Collection",                           cols: 9,  rows: 14 },
+  { src: "images/lil-regine.jpg",       title: "Regine and Hasday - Varon Family Photo Collection",                     cols: 9,  rows: 12 },
+  { src: "images/pont-de-stamboul.jpg", title: "Le Pont de Stamboul, postcard - Turkish Postcard Collection",  cols: 14, rows: 9  },
+  { src: "images/varon-ve-sadaka.jpg",  title: "Varon ve Sadaka, shop card - Varon Family Photo Collection",     cols: 13, rows: 9  },
+{ src: "images/dame turcque.png",     title: "Dame Turcque, postcard - Turkish Postcard Collection",               cols: 9,  rows: 14 },
+  { src: "images/boats.jpg.webp",       title: "Bosporus Boats seen from Moving coach - Charles Cushman Collection",                                  cols: 13, rows: 9  },
+  { src: "images/10.14.5.jpeg",         title: "Map of Spain and Portugal, Mercator, 1630 - Illustrations from Tale of a Name", cols: 13, rows: 9  },
+  { src: "images/varon-fam.jpeg",       title: "Varon family 1954 - Varon Family Photo Collection",                           cols: 13, rows: 10 },
+  { src: "images/regine70.jpeg",        title: "Regine Varon age 70 - Varon Family Photo Collection",                                 cols: 14, rows: 9  },
+  { src: "images/mom and opi.png",      title: "Elizabeth and Bension Varon, 2000 - Varon Family Photo Collection",                            cols: 9,  rows: 13 },
+  { src: "images/kilim-postcard1.png",  title: "Kilim Postcard 1 - Made by Me: Kilim Typeface Postcards",                         cols: 9,  rows: 13 },
+  { src: "images/kilim-postcard3.png",  title: "Kilim postcard 3 - Made by Me: Kilim Typeface Postcards",                         cols: 9,  rows: 13 },
+    { src: "images/galata.jpeg",  title: "Galata Kulesi - Charles Cushman Collection",                         cols: 9,  rows: 13 },
+
+
 ];
 
 // Rows of the rug that can be pulled out to the right, and the page each one opens
 const STRINGS = [
-  { row: 8,  href: "photographs.html", title: "a language is a world" },
-  { row: 17, href: "archive-1.html",   title: "speaking with ghosts" },
-  { row: 26, href: "experiments.html", title: "the questions are the answers" },
-  { row: 35, href: "archive-2.html",   title: "i wish i could have written to you sooner" },
-  { row: 44, href: "about.html",       title: "stranger in proximity" },
-  { row: 52, href: "contact.html",     title: "about the archive" },
+ { row: 8,  href: "languageisaworld.html", title: "A Language is a World",
+    media: ["Commuters from Bosporus Ferries in Istanbul", "Varon Family Portrait at Robert College", "Made by Me: Kilim typeface postcards"] },
+  { row: 17, href: "speakingwithghosts.html",   title: "Speaking with Ghosts", 
+    media: ["ocean.jpeg", "young-opi.jpeg", "mom-and-opi.png", "street-postcard.jpeg"]},
+  { row: 26, href: "writtensooner.html", title: "I Wish I Could Have Written to you Sooner" },
+  { row: 35, href: "strangerinproximity.html",   title: "Stranger in Proximity" },
+  { row: 44, href: "thequestionsaretheanswers.html",       title: "The Questions are the Answers" },
+  { row: 52, href: "about.html",     title: "About the Archive" },
 ];
-
+// Extra dropdowns in the collections overlay, under the string pages.
+// Each item is either plain text: "name"
+// or a link:                      { name: "name", href: "page-or-url" }
+const GROUPS = [
+  { title: "Photographs", items: [{ name: "Charles Cushman Collection", href: "https://digitalcollections.iu.edu/collections/2801pg36g?utf8=%E2%9C%93&sort=score+desc%2C+system_create_dtsi+desc&per_page=100&locale=en&view=gallery" }, 
+    { name: "Varon Family Photos", href: "https://drive.google.com/drive/folders/1xw6EdDV1eVyV1w7lBQbPBbNeGkQyVkHz?usp=drive_link" }, 
+    { name: "Turkish Postcard Collection", href: "https://drive.google.com/file/d/1OPx89mReiktJAxnAEDE8DMu0ddwg9jdM/view?usp=sharing" },
+  { name: "Illustrations from Tale of a Name", href: "https://drive.google.com/file/d/1QBJDFlf0R7Vhl9Cu2tgDgj_IIqJ0TqlP/view?usp=sharing" },
+  { name: "Film: Songs of the Sephardim in Izmir", href: "https://www.brookesaias.com/film-video/sephardim" }
+  ] },
+  { title: "Writing",     items: [{ name: "The Future of the Past", href: "https://www.sephardichorizons.org/Volume6/Issue2/Varon.html" },
+    { name: "Introduction to Cultures in Counterpoint", href: "https://drive.google.com/file/d/1r9N5FW9TJXYJq4L-mBYd48cwxdw3Q01l/view?usp=sharing" },
+    { name: "Preface to Gifts of Language", href: "https://drive.google.com/file/d/19dmsByn2b9yaNknjmZEtLbSVO8CiZ9EE/view?usp=sharing" },
+  { name: "Foreward to Tale of a Name", href: "https://drive.google.com/file/d/1iFPvhEDlSeV1pujcc_DctNUzyITPeUwQ/view?usp=sharing"},
+  { name: "Los Varones de Çanakkale, Dardanelles, Migdalim, Kale-i Sultaniye", href: "https://drive.google.com/file/d/1zAoDDOUTmKtWzS_KbHop8Dm_6pKbA8uf/view?usp=sharing"}
+] },
+  { title: "Made by Me",  items: [{ name: "Kilim typeface postcards", href: "https://drive.google.com/drive/folders/1lmmJoM354RpbOACs3FEAhA6sN5ZJ0tq_?usp=drive_link" },
+    { name: "Tapestry Computations", href: "https://editor.p5js.org/ehitchco/full/Xjvs5okq4" },
+    { name: "Photo Collages", href: "https://drive.google.com/drive/folders/1wnnlvtXgqceMQOdwUJR4unh17RBUvMoX?usp=drive_link" }
+  ] },
+];
 // How many squares of each image are scattered into the rug
 const PIECES_PER_IMAGE = 38;
 
@@ -369,40 +401,70 @@ const indexBtn = document.getElementById("index-btn");
 const indexClose = document.getElementById("index-close");
 const num = (n) => "Nº " + String(n).padStart(2, "0");
 
-// Archive items: every image, with a thumbnail; each opens full-size
-const itemsEl = document.getElementById("index-items");
-PHOTOS.forEach((p, i) => {
-  const li = document.createElement("li");
-  const btn = document.createElement("button");
-  btn.className = "index__item";
-  btn.innerHTML = `<img class="index__thumb" alt="">`;
-  btn.querySelector("img").src = p.src;
-  const t = document.createElement("span");
-  t.textContent = p.title;
-  btn.appendChild(t);
-  btn.addEventListener("click", () => {
-    closeIndex(false);
-    openViewer(i, indexBtn);
-  });
-  li.appendChild(btn);
-  itemsEl.appendChild(li);
-});
 
-// Pages: the same places the pull-rows lead to, in order down the rug
+
+// Pages: one link per string, in order down the rug
 const pagesEl = document.getElementById("index-pages");
-STRINGS.forEach((s, i) => {
+STRINGS.forEach((s) => {
   const li = document.createElement("li");
   const a = document.createElement("a");
   a.className = "index__item";
   a.href = s.href;
-  a.innerHTML = `<span class="index__num">→</span>`;
+  a.innerHTML = `<span class="index__num" aria-hidden="true">→</span>`;
   const t = document.createElement("span");
   t.textContent = s.title;
   a.appendChild(t);
   li.appendChild(a);
   pagesEl.appendChild(li);
 });
+// Second list of dropdowns: photographs, writing, made by me
+const groupsEl = document.getElementById("index-groups");
+GROUPS.forEach((g) => {
+  const li = document.createElement("li");
+  const details = document.createElement("details");
+  details.className = "index__page";
 
+  const summary = document.createElement("summary");
+  summary.className = "index__item";
+  summary.innerHTML = `<span class="index__num" aria-hidden="true">+</span>`;
+  const t = document.createElement("span");
+  t.textContent = g.title;
+  summary.appendChild(t);
+  details.appendChild(summary);
+
+  const drop = document.createElement("div");
+  drop.className = "index__drop";
+  const list = document.createElement("ul");
+  list.className = "index__media";
+  (g.items || []).forEach((item) => {
+    const m = document.createElement("li");
+    if (typeof item === "string") {
+      m.textContent = item;
+    } else {
+      const a = document.createElement("a");
+      a.className = "index__link";
+      a.href = item.href;
+      a.textContent = item.name;
+      m.appendChild(a);
+    }
+    list.appendChild(m);
+  });
+  if (!g.items || !g.items.length) {
+    const m = document.createElement("li");
+    m.className = "index__empty";
+    m.textContent = "Nothing listed yet";
+    list.appendChild(m);
+  }
+  drop.appendChild(list);
+  details.appendChild(drop);
+
+  details.addEventListener("toggle", () => {
+    summary.querySelector(".index__num").textContent = details.open ? "–" : "+";
+  });
+
+  li.appendChild(details);
+  groupsEl.appendChild(li);
+});
 function openIndex() {
   indexEl.hidden = false;
   indexBtn.setAttribute("aria-expanded", "true");
@@ -420,7 +482,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !indexEl.hidden) closeIndex();
   // keep Tab inside the index while it's open
   if (e.key === "Tab" && !indexEl.hidden) {
-    const f = indexEl.querySelectorAll("button, a");
+    const f = [...indexEl.querySelectorAll("button, a, summary")].filter((el) => el.getClientRects().length);
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
