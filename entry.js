@@ -22,3 +22,12 @@ ROWS[row].split("").forEach((v, c) => {
   k.style.setProperty("--c", PALETTE[+v]);
   strand.appendChild(k);
 });
+/* Author key: click a square to show or hide that author's name */
+document.querySelectorAll(".author-key__swatch").forEach((btn) => {
+  const name = document.getElementById(btn.getAttribute("aria-controls"));
+  btn.addEventListener("click", () => {
+    const open = name.hidden;
+    name.hidden = !open;
+    btn.setAttribute("aria-expanded", open);
+  });
+});

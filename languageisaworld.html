@@ -9,9 +9,21 @@
 <body class="entry-body">
   <!-- The row of the rug that was pulled to open this entry (row 8) -->
   <div class="entry-string" data-row="8" aria-hidden="true"></div>
-
+  <!-- Author key: one square per author, in that author's text colour -->
+ 
   <main class="entry" aria-label="Photographs">
-    <article class="entry__panel">
+    
+        <article class="entry__panel">
+      <div class="author-key" aria-label="Author key">
+        <div class="author-key__item">
+          <span class="author-key__name" id="author-a" hidden>Bension Varon</span>
+          <button class="author-key__swatch" style="--swatch: #fffffe;" aria-expanded="false" aria-controls="author-a" aria-label="Who wrote the white text?"></button>
+        </div>
+        <div class="author-key__item">
+          <span class="author-key__name" id="author-b" hidden>Emma Hitchcock</span>
+          <button class="author-key__swatch" style="--swatch: #fba0d1;" aria-expanded="false" aria-controls="author-b" aria-label="Who wrote the orange text?"></button>
+        </div>
+      </div>
       <style>
   /* Two texts side by side on one 12-column row; where their columns cross, they overlap */
   .duet {
@@ -177,7 +189,8 @@ In this way, I am learning the language. If a language is a world, I’ve
        style="grid-column: 1/ 6; margin-top: -40rem;">
        <img class="duet__img under" data-pop="pop-kilim2" src="images/kilim-postcard1.png" alt="Woman Postcard"
        style="grid-column: 8/ 12; opacity: 0.8; margin-top: -10rem;">
-</div>
+
+      </div>
 
 
 <dialog class="pop" id="pop-language">

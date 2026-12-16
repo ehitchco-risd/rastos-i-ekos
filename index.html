@@ -6,18 +6,18 @@
   <title>rastos i ekos</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-whole">
   <div class="top">
     <header class="label">
       <span class="label__title">rastos i ekos</span>
 <span class="label__caption" id="caption" aria-live="polite">Scroll to weave, pull on loose threads to explore more</span>    </header>
-    <div class="top__controls">
-      <button class="whole-btn" id="whole-btn" aria-pressed="false">zoom out</button>
-      <button class="whole-btn" id="index-btn" aria-haspopup="dialog" aria-controls="index">List View</button>
+   
+<div class="top__controls">
+      <a class="whole-btn" href="about.html">about</a>
+  <button class="whole-btn" id="whole-btn" aria-pressed="true">zoom in</button>
+        <button class="whole-btn" id="index-btn" aria-haspopup="dialog" aria-controls="index">list view</button>
     </div>
-  </div>
-
-
+</div>
   <div class="index" id="index" role="dialog" aria-modal="true" aria-labelledby="index-title" hidden>
     <div class="index__panel">
       <button class="index__close" id="index-close" aria-label="zoom in">×</button>

@@ -100,7 +100,7 @@ html, body {
   filter: sepia(0.3) contrast(1.05);
   cursor: pointer;
 }
-.tile:focus-visible { outline: 1px solid #fffffe; outline-offset: -1px; }
+.tile:focus-visible { outline: 1px solid #fffffe; outline-offset: 1px; }
 
 .rug__warp {
   /* Same look as the faint warp around the rug, drawn solid so the images don't tint it */
@@ -201,13 +201,13 @@ body.is-whole .loom {
 }
 .whole-btn {
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
   background: rgba(95, 34, 30, 0.85);
   border: 1px solid #358db1;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.85rem;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -549,3 +549,62 @@ body.is-whole .loom {
   margin: 2rem 0 0.75rem;
 }
 }
+/* White border around an image square on hover */
+.tile:hover {
+  outline: 1px solid #fffffe;
+  outline-offset: -1px;
+}
+a.whole-btn { text-decoration: none; }
+/* ---------- Weave-in on load: warp drops first, then the rows fill downward ---------- */
+@keyframes warp-drop {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes knot-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.loom::before,
+.rug__warp,
+.rug__strings { animation: warp-drop 0.5s ease-out both; }
+.knot:not(.gone),
+.tile { animation: knot-in 0.3s ease-out both; animation-delay: var(--in, 0s); }
+/* ---------- Author key (entry pages, upper right) ---------- */
+
+  .entry__panel { position: relative; }  /* so the key can sit in its corner */
+.author-key {
+  position: absolute;
+  top: 1rem;                        /* inside the panel's top-right corner */
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+.author-key__item { display: flex; align-items: center; gap: 0.5rem; }
+.author-key__swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  background: var(--swatch);
+  border: 1px solid #358db1;
+  cursor: pointer;
+}
+.author-key__swatch:hover,
+.author-key__swatch[aria-expanded="true"] { outline: 1px solid #fffffe; outline-offset: 2px; }
+.author-key__name {
+  padding: 0.25rem 0.5rem;
+  background: rgba(95, 34, 30, 0.9);
+  border: 1px solid #358db1;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.author-key__name[hidden] { display: none; }
+/* Arrived with the back/forward buttons: show the rug straight away */
+body.no-weave .loom::before,
+body.no-weave .rug__warp,
+body.no-weave .rug__strings,
+body.no-weave .knot,
+body.no-weave .tile { animation: none; }

@@ -92,12 +92,12 @@ const PHOTOS = [
 
 // Rows of the rug that can be pulled out to the right, and the page each one opens
 const STRINGS = [
- { row: 8,  href: "languageisaworld.html", title: "A Language is a World",
-    media: ["Commuters from Bosporus Ferries in Istanbul", "Varon Family Portrait at Robert College", "Made by Me: Kilim typeface postcards"] },
-  { row: 17, href: "speakingwithghosts.html",   title: "Speaking with Ghosts", 
+  { row: 8, href: "speakingwithghosts.html",   title: "Speaking with Ghosts", 
     media: ["ocean.jpeg", "young-opi.jpeg", "mom-and-opi.png", "street-postcard.jpeg"]},
-  { row: 26, href: "writtensooner.html", title: "I Wish I Could Have Written to you Sooner" },
-  { row: 35, href: "strangerinproximity.html",   title: "Stranger in Proximity" },
+ { row: 17, href: "strangerinproximity.html",   title: "Stranger in Proximity" },
+    { row: 26,  href: "languageisaworld.html", title: "A Language is a World",
+    media: ["Commuters from Bosporus Ferries in Istanbul", "Varon Family Portrait at Robert College", "Made by Me: Kilim typeface postcards"] },
+  { row: 35, href: "writtensooner.html", title: "I Wish I Could Have Written to you Sooner" },
   { row: 44, href: "thequestionsaretheanswers.html",       title: "The Questions are the Answers" },
   { row: 52, href: "about.html",     title: "About the Archive" },
 ];
@@ -153,6 +153,15 @@ const caption = (text) => { captionEl.textContent = text || CAPTION_DEFAULT; };
 caption();
 
 const label = (i) => PHOTOS[i].title;
+/* ---------- Skip the weave-in when arriving with the back/forward buttons ---------- */
+const navType = (performance.getEntriesByType("navigation")[0] || {}).type;
+const cameBack = navType === "back_forward" || sessionStorage.getItem("skipWeave") === "1";
+sessionStorage.removeItem("skipWeave");
+if (cameBack) document.body.classList.add("no-weave");
+/* ---------- Weave-in on load: warp drops first, then the rows fill downward ---------- */
+const WARP_TIME = 0.5;    // seconds for the warp threads to drop in
+const ROW_STEP = 0.022;   // seconds between one row and the next
+const weaveDelay = (r) => (WARP_TIME * 0.9 + r * ROW_STEP).toFixed(3) + "s";
 /* ---------- Weave ---------- */
 const knots = [];
 const frag = document.createDocumentFragment();
@@ -161,6 +170,7 @@ for (let r = 0; r < ROWS; r++) {
   for (let c = 0; c < COLS; c++) {
     const knot = document.createElement("div");
     knot.className = "knot";
+    knot.style.setProperty("--in", weaveDelay(r)); // when this row weaves in on load
     knot.style.setProperty("--c", PALETTE[+RUG[r][c]]);
     if (strungRows.has(r)) {
       knot.classList.add("strung");
@@ -208,6 +218,7 @@ for (const [i, x, y] of pieces) {
 
   const tile = document.createElement("div");
   tile.className = "tile";
+  tile.style.setProperty("--in", weaveDelay(r)); // appears with its row
   tile.style.left = (c / COLS) * 100 + "%";
   tile.style.top = (r / ROWS) * 100 + "%";
   tile.style.backgroundImage = `url("${p.src}")`;
@@ -394,6 +405,18 @@ wholeBtn.addEventListener("click", () => {
   wholeBtn.textContent = whole ? "Zoom in" : "Zoom out";
   window.scrollTo(0, 0);
 });
+// The page opens zoomed out while the rug weaves, then zooms in.
+// Coming back with the back button skips straight to the zoomed-in view.
+const AUTO_ZOOM_AFTER = 2000; // milliseconds
+const zoomIn = () => {
+  document.body.classList.remove("is-whole");
+  wholeBtn.setAttribute("aria-pressed", "false");
+  wholeBtn.textContent = "Zoom out";
+};
+const autoZoom = cameBack ? null : setTimeout(zoomIn, AUTO_ZOOM_AFTER);
+if (cameBack) zoomIn();
+// If the visitor presses the button first, leave the view to them
+wholeBtn.addEventListener("click", () => clearTimeout(autoZoom));
 
 /* ---------- COLLECTIONS---------- */
 const indexEl = document.getElementById("index");
@@ -512,5 +535,9 @@ closeBtn.addEventListener("click", closeViewer);
 viewer.addEventListener("click", (e) => { if (e.target === viewer) closeViewer(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !viewer.hidden) closeViewer(); });
 
-// Coming back with the browser's back button: undo the exit fade
-window.addEventListener("pageshow", (e) => { if (e.persisted) window.location.reload(); });
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) {
+    sessionStorage.setItem("skipWeave", "1"); // this reload is a "back", not a refresh
+    window.location.reload();
+  }
+});
